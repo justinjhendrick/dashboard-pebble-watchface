@@ -81,9 +81,15 @@
             "gabbro"
         ],
         "usesPermissions": [
-            "Internet",
+            {
+                "name": "Internet",
+                "parameters": {
+                    "domains": [
+                        "api.met.no"
+                    ]
+                }
+            },
             "Location",
-            "Timeline",
             "Health"
         ],
         "uuid": "658a0530-fdbb-4573-a047-303111dee408",
