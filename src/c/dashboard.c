@@ -311,14 +311,14 @@ static void draw_temp(GContext* ctx, GRect value, GRect title) {
     snprintf(s_buffer, BUFFER_LEN, "%s°", "--");
   } else if (s_settings.temperature_in_celsius) {
     if (s_settings.temperature_tenths) {
-      snprintf(s_buffer, BUFFER_LEN, "%d.%d°c", s_weather.temp_deci_c / 10, s_weather.temp_deci_c % 10);
+      snprintf(s_buffer, BUFFER_LEN, "%d.%d°c", s_weather.temp_deci_c / 10, abs(s_weather.temp_deci_c % 10));
     } else {
       snprintf(s_buffer, BUFFER_LEN, "%d°c", (s_weather.temp_deci_c + 5) / 10);
     }
   } else {
     int temp_deci_f = s_weather.temp_deci_c * 9 / 5 + 320;
     if (s_settings.temperature_tenths) {
-      snprintf(s_buffer, BUFFER_LEN, "%d.%d°f", temp_deci_f / 10, temp_deci_f % 10);
+      snprintf(s_buffer, BUFFER_LEN, "%d.%d°f", temp_deci_f / 10, abs(temp_deci_f % 10));
     } else {
       snprintf(s_buffer, BUFFER_LEN, "%d°f", (temp_deci_f + 5) / 10);
     }
